@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WorkHub</title><link rel="stylesheet" href="/static/workhub.css">
+  <script type="module" src="/static/workspace.js"></script>
+</head>
+<body class="workspace">
+  <a class="skip-link" href="#content">К содержимому</a>
+  <aside class="rail" id="app-rail" aria-label="Боковая панель">
+    <button class="brand" type="button" data-view="orders"><span class="brand-mark">W</span><span><b>WorkHub</b></span></button>
+    <nav id="navigation" aria-label="Разделы WorkHub"></nav>
+    <div class="account">
+      <span class="avatar" id="avatar">WH</span>
+      <div><strong id="account-name">WorkHub</strong><small id="account-role"></small></div>
+      <button class="icon-button" id="logout" title="Выйти" aria-label="Выйти"><svg aria-hidden="true"><use href="/static/icons.svg#exit"></use></svg></button>
+    </div>
+  </aside>
+  <div class="nav-shade" id="nav-shade" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="nav-toggle icon-button" id="nav-toggle" type="button" aria-label="Разделы WorkHub" title="Разделы WorkHub" aria-controls="app-rail" aria-expanded="false"><svg aria-hidden="true"><use href="/static/icons.svg#menu"></use></svg></button>
+    <div class="breadcrumb"><span id="crumb">Заказы</span></div>
+    <label class="search" id="search-field"><svg><use href="/static/icons.svg#search"></use></svg><span class="sr">Поиск</span><input id="search" type="search" placeholder="Поиск по заказам…" maxlength="120"><kbd>/</kbd></label>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="app-body">
+      <section class="queue" id="queue" aria-labelledby="page-title">
+        <div class="heading">
+          <div><h1 id="page-title" tabindex="-1">Заказы</h1><p id="stats" aria-live="polite">Загружаем рабочую очередь…</p></div>
+          <div id="page-actions" class="actions"></div>
+        </div>
+        <div id="filters" class="filters"></div>
+        <p id="queue-error" role="alert" class="error" hidden></p>
+        <div id="groups"></div>
+      </section>
+      <aside class="detail-shell" id="detail-shell" aria-label="Детали заказа">
+        <button type="button" class="icon-button mobile-close" data-action="hide" aria-label="Закрыть детали" title="Закрыть детали"><svg aria-hidden="true"><use href="/static/icons.svg#close"></use></svg></button>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </aside>
+      <section class="page-pane" id="secondary" hidden aria-labelledby="secondary-title"></section>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <noscript>Для работы WorkHub включите JavaScript.</noscript>
+</body>
+</html>
+

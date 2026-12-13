@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>WorkHub</title><link rel="stylesheet" href="/static/workhub.css">
+  <script type="module" src="/static/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand" href="/"><span class="brand-mark">W</span><span><b>WorkHub</b><small>Заказы и расчёты</small></span></a>
+    <h1>{{ 'Принять приглашение' if register else 'Вход в WorkHub' }}</h1>
+    <p>{{ 'Задайте логин и пароль для вашей учётной записи' if register else 'Используйте логин и пароль, выданные администратором' }}</p>
+    <form id="login-form" data-mode="{{ 'register' if register else 'login' }}">
+      {% if register %}<label>Токен приглашения<input name="token" required maxlength="64" autocomplete="off"></label>{% endif %}
+      <label>Логин<input name="login" required maxlength="48" autocomplete="username" autocapitalize="none" autofocus></label>
+      <label>Пароль<input name="password" type="password" required maxlength="256" {% if register %}minlength="12" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button class="primary" type="submit">{{ 'Создать учётную запись' if register else 'Войти' }}</button>
+    </form>
+    {% if register %}<a href="/">Вернуться ко входу</a>{% else %}<a href="/join">У меня есть приглашение</a>{% endif %}
+  </main>
+</body>
+</html>
+
